@@ -1,0 +1,486 @@
+/* ============================================================
+   ACE COATINGS · COMPONENTES
+   ============================================================
+   Clases canónicas reutilizables. Cada componente es una pieza
+   probada del DS — Claude Design las aplica automáticamente
+   cuando el contexto lo amerita.
+
+   Convención: .ace-{componente}__{elemento}--{modificador}
+   Depende de tokens.css (debe importarse antes).
+   ============================================================ */
+
+/* ============================================================
+   TIPOGRAFÍA · CLASES BASE
+============================================================ */
+
+.ace-display {
+  font-family: var(--ace-font-serif);
+  font-size: var(--ace-text-display);
+  font-weight: var(--ace-weight-medium);
+  line-height: var(--ace-leading-tight);
+  letter-spacing: var(--ace-tracking-tight);
+  color: var(--ace-green);
+  margin: 0;
+}
+
+.ace-h1 {
+  font-family: var(--ace-font-serif);
+  font-size: var(--ace-text-h1);
+  font-weight: var(--ace-weight-medium);
+  line-height: var(--ace-leading-tight);
+  letter-spacing: var(--ace-tracking-tight);
+  color: var(--ace-green);
+  margin: 0;
+}
+
+.ace-h2 {
+  font-family: var(--ace-font-serif);
+  font-size: var(--ace-text-h2);
+  font-weight: var(--ace-weight-medium);
+  line-height: var(--ace-leading-tight);
+  letter-spacing: var(--ace-tracking-normal);
+  color: var(--ace-green);
+  margin: 0;
+}
+
+.ace-h3 {
+  font-family: var(--ace-font-serif);
+  font-size: var(--ace-text-h3);
+  font-weight: var(--ace-weight-medium);
+  line-height: 1.2;
+  letter-spacing: var(--ace-tracking-normal);
+  color: var(--ace-green);
+  margin: 0;
+}
+
+.ace-lead {
+  font-family: var(--ace-font-serif);
+  font-size: var(--ace-text-lead);
+  font-weight: var(--ace-weight-regular);
+  line-height: var(--ace-leading-normal);
+  color: var(--ace-ink);
+  margin: 0;
+}
+
+.ace-body {
+  font-family: var(--ace-font-sans);
+  font-size: var(--ace-text-body);
+  font-weight: var(--ace-weight-regular);
+  line-height: var(--ace-leading-body);
+  color: var(--ace-ink);
+  margin: 0;
+}
+
+.ace-small {
+  font-family: var(--ace-font-sans);
+  font-size: var(--ace-text-small);
+  color: var(--ace-gray-500);
+}
+
+.ace-code {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-code);
+  color: var(--ace-ink);
+}
+
+/* ============================================================
+   EYEBROW · pre-titular en mono uppercase
+============================================================ */
+
+.ace-eyebrow {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-eyebrow);
+  font-weight: var(--ace-weight-medium);
+  letter-spacing: var(--ace-tracking-wide);
+  color: var(--ace-bronze);
+  text-transform: uppercase;
+  margin: 0 0 var(--ace-space-3);
+}
+
+.ace-eyebrow--red    { color: var(--ace-red); }
+.ace-eyebrow--green  { color: var(--ace-green); }
+.ace-eyebrow--beige  { color: var(--ace-beige); }   /* sobre fondos verdes */
+
+/* ============================================================
+   ATTENUATED · "ACE" en soluciones editoriales
+   Uso: <span class="ace-att">ACE</span> totalShield
+============================================================ */
+
+.ace-att {
+  opacity: var(--ace-opacity-attenuated);
+  font-weight: var(--ace-weight-regular);
+}
+
+/* ============================================================
+   STAT · cifra editorial destacada
+============================================================ */
+
+.ace-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ace-space-3);
+}
+
+.ace-stat__label {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-eyebrow);
+  letter-spacing: var(--ace-tracking-mono);
+  color: var(--ace-bronze);
+  text-transform: uppercase;
+}
+
+.ace-stat__value {
+  font-family: var(--ace-font-serif);
+  font-size: 56px;
+  font-weight: var(--ace-weight-medium);
+  line-height: 1;
+  letter-spacing: var(--ace-tracking-tight);
+  color: var(--ace-green);
+}
+
+.ace-stat__value--accent { color: var(--ace-red); }
+.ace-stat__value--reverse { color: var(--ace-beige); }
+
+.ace-stat__unit {
+  font-size: 24px;
+  color: var(--ace-gray-500);
+  font-weight: var(--ace-weight-regular);
+  margin-left: var(--ace-space-2);
+}
+
+.ace-stat__note {
+  font-family: var(--ace-font-sans);
+  font-size: var(--ace-text-small);
+  color: var(--ace-gray-500);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   TABLA TÉCNICA · denso, sin zebra, divisores horizontales
+============================================================ */
+
+.ace-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ace-font-sans);
+}
+
+.ace-table thead th {
+  background: var(--ace-beige);
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-eyebrow);
+  letter-spacing: var(--ace-tracking-mono);
+  text-transform: uppercase;
+  font-weight: var(--ace-weight-medium);
+  color: var(--ace-green);
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: var(--ace-border-hair) solid rgba(15,14,12,0.2);
+}
+
+.ace-table thead th.ace-table__col-num  { text-align: right; }
+.ace-table thead th.ace-table__col-norm { color: var(--ace-bronze); }
+
+.ace-table tbody td {
+  padding: 10px 16px;
+  border-bottom: var(--ace-border-hair) solid rgba(15,14,12,0.08);
+  vertical-align: baseline;
+  font-size: var(--ace-text-body);
+  color: var(--ace-ink);
+  line-height: 1.5;
+}
+
+.ace-table tbody td.ace-table__num {
+  font-family: var(--ace-font-mono);
+  font-weight: var(--ace-weight-medium);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ace-table tbody td.ace-table__norm {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-small);
+  color: var(--ace-gray-500);
+}
+
+.ace-table tbody tr:last-child td { border-bottom: none; }
+
+/* row-group: subdivisión semántica de tabla con título rojo */
+.ace-table__group td {
+  background: transparent !important;
+  padding: 16px 16px 6px !important;
+  border: none !important;
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-eyebrow);
+  letter-spacing: var(--ace-tracking-wide);
+  color: var(--ace-red);
+  font-weight: var(--ace-weight-medium);
+  text-transform: uppercase;
+}
+
+.ace-table__group + tr td {
+  border-top: var(--ace-border-hair) solid rgba(195,16,29,0.3);
+}
+
+/* footnote reference */
+.ace-ref {
+  color: var(--ace-red);
+  font-weight: var(--ace-weight-medium);
+  font-size: 0.7em;
+  margin-left: 1px;
+}
+
+/* ============================================================
+   CALLOUT · nota técnica con barra lateral
+============================================================ */
+
+.ace-callout {
+  margin: var(--ace-space-5) 0 0;
+  padding: 16px 20px;
+  background: var(--ace-paper);
+  border-left: var(--ace-border-bold) solid var(--ace-green);
+  border-radius: 0 var(--ace-radius-sm) var(--ace-radius-sm) 0;
+}
+
+.ace-callout--alert {
+  background: #FCEBEB;
+  border-left-color: var(--ace-red);
+}
+
+.ace-callout--accent {
+  background: var(--ace-paper);
+  border-left-color: var(--ace-red);
+}
+
+.ace-callout__label {
+  font-family: var(--ace-font-mono);
+  font-size: 10px;
+  letter-spacing: var(--ace-tracking-wide);
+  text-transform: uppercase;
+  font-weight: var(--ace-weight-medium);
+  color: var(--ace-green);
+  margin: 0 0 var(--ace-space-2);
+}
+
+.ace-callout--alert .ace-callout__label  { color: var(--ace-red); }
+
+.ace-callout__body {
+  font-family: var(--ace-font-sans);
+  font-size: var(--ace-text-body);
+  line-height: var(--ace-leading-normal);
+  color: var(--ace-ink);
+  margin: 0;
+}
+
+/* ============================================================
+   LAYER STACK · diagrama de capas en sección
+   Espesores proporcionales a la realidad del sistema
+============================================================ */
+
+.ace-layer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ace-space-1);
+}
+
+.ace-layer-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--ace-space-4);
+  align-items: center;
+}
+
+.ace-layer-block {
+  border-radius: var(--ace-radius-sm);
+  padding-left: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.ace-layer-block--top       { background: var(--ace-layer-top);       }
+.ace-layer-block--mid       { background: var(--ace-layer-mid);       }
+.ace-layer-block--primer    { background: var(--ace-layer-primer);    }
+.ace-layer-block--substrate {
+  background: var(--ace-layer-substrate);
+  background-image: repeating-linear-gradient(45deg, transparent 0, transparent 4px, rgba(15,14,12,0.06) 4px, rgba(15,14,12,0.06) 5px);
+  border: var(--ace-border-hair) solid rgba(15,14,12,0.15);
+}
+
+.ace-layer-product {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-code);
+  font-weight: var(--ace-weight-medium);
+  color: var(--ace-beige);
+  letter-spacing: 0.5px;
+}
+
+.ace-layer-product--dark      { color: var(--ace-green); }
+.ace-layer-product--substrate { color: var(--ace-gray-500); text-transform: uppercase; font-weight: var(--ace-weight-regular); font-size: 11px; }
+
+.ace-layer-thickness {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-code);
+  color: var(--ace-red);
+  font-weight: var(--ace-weight-medium);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   SEQUENCE · flujo de aplicación con flechas
+============================================================ */
+
+.ace-sequence {
+  padding: 14px 18px;
+  background: var(--ace-paper);
+  border-radius: var(--ace-radius-md);
+}
+
+.ace-sequence__label {
+  font-family: var(--ace-font-mono);
+  font-size: 10px;
+  letter-spacing: var(--ace-tracking-mono);
+  color: var(--ace-bronze);
+  text-transform: uppercase;
+  margin-bottom: var(--ace-space-3);
+}
+
+.ace-sequence__flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ace-sequence__item {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-code);
+  color: var(--ace-green);
+  font-weight: var(--ace-weight-medium);
+}
+
+.ace-sequence__arrow {
+  margin: 0 var(--ace-space-4);
+  color: var(--ace-red);
+  font-weight: var(--ace-weight-medium);
+}
+
+/* ============================================================
+   CERT · sello de certificación con barra roja
+============================================================ */
+
+.ace-cert {
+  display: flex;
+  align-items: stretch;
+  border: var(--ace-border-hair) solid var(--ace-green);
+  border-radius: var(--ace-radius-sm);
+  padding: 10px 14px;
+  gap: 12px;
+}
+
+.ace-cert__bar {
+  width: var(--ace-border-bold);
+  background: var(--ace-red);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.ace-cert__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ace-cert__pre {
+  font-family: var(--ace-font-mono);
+  font-size: 9px;
+  letter-spacing: var(--ace-tracking-mono);
+  color: var(--ace-bronze);
+  text-transform: uppercase;
+}
+
+.ace-cert__code {
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-code);
+  color: var(--ace-green);
+  font-weight: var(--ace-weight-medium);
+}
+
+/* ============================================================
+   LIST DASH · viñeta con guion rojo
+============================================================ */
+
+.ace-list-dash {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ace-list-dash li {
+  display: flex;
+  gap: var(--ace-space-4);
+  padding: 6px 0;
+  font-family: var(--ace-font-sans);
+  font-size: var(--ace-text-body);
+  line-height: var(--ace-leading-normal);
+  color: var(--ace-ink);
+}
+
+.ace-list-dash li::before {
+  content: "—";
+  color: var(--ace-red);
+  font-weight: var(--ace-weight-medium);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   DIVIDERS · separadores semánticos
+============================================================ */
+
+.ace-divider          { height: 0; border-top: var(--ace-border-hair) solid rgba(15,14,12,0.15); margin: var(--ace-space-5) 0; }
+.ace-divider--red     { border-top-color: var(--ace-red);    border-top-width: 1px; }
+.ace-divider--bronze  { border-top-color: var(--ace-bronze); }
+.ace-divider--strong  { border-top-width: 2px; border-top-color: var(--ace-green); }
+
+/* ============================================================
+   ICON · base para SVG inline o externo
+   Los iconos heredan currentColor del contexto
+============================================================ */
+
+.ace-icon {
+  width: var(--ace-icon-size-md);
+  height: var(--ace-icon-size-md);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ace-icon-stroke);
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  flex-shrink: 0;
+}
+
+.ace-icon--sm { width: var(--ace-icon-size-sm); height: var(--ace-icon-size-sm); }
+.ace-icon--lg { width: var(--ace-icon-size-lg); height: var(--ace-icon-size-lg); }
+.ace-icon--xl { width: var(--ace-icon-size-xl); height: var(--ace-icon-size-xl); }
+
+/* ============================================================
+   FOOTNOTE · pie de tabla técnica
+============================================================ */
+
+.ace-footnote {
+  margin-top: var(--ace-space-4);
+  padding-top: var(--ace-space-3);
+  border-top: var(--ace-border-hair) solid rgba(15,14,12,0.15);
+  font-family: var(--ace-font-mono);
+  font-size: var(--ace-text-small);
+  line-height: var(--ace-leading-normal);
+  color: var(--ace-gray-500);
+}
+
+/* ============================================================
+   SURFACE · backgrounds canónicos
+============================================================ */
+
+.ace-bg-paper   { background: var(--ace-paper);  color: var(--ace-ink); }
+.ace-bg-white   { background: var(--ace-white);  color: var(--ace-ink); }
+.ace-bg-green   { background: var(--ace-green);  color: var(--ace-beige); }
+.ace-bg-beige   { background: var(--ace-beige);  color: var(--ace-green); }

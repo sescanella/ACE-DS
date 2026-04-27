@@ -1,0 +1,898 @@
+/* ============================================================
+   ACE TDS · Sistema de impresión A4
+   Aplica el design system completo de ACE Coatings
+   ============================================================ */
+
+/* IMPORT FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   TOKENS DEL DS
+============================================================ */
+:root {
+  /* Paleta núcleo */
+  --c-red:    #C3101D;
+  --c-green:  #18383D;
+  --c-beige:  #EDE1D1;
+  --c-bronze: #8B6F47;
+  --c-ink:    #0F0E0C;
+  --c-paper:  #F5F4F0;
+  --c-white:  #FFFFFF;
+
+  /* Grises */
+  --c-gray-300: #D9D7D1;
+  --c-gray-500: #5F5E58;
+  --c-gray-700: #3F3E3A;
+
+  /* Tipografía */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans:  'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono:  'IBM Plex Mono', 'SF Mono', monospace;
+
+  /* Página A4 */
+  --page-w:        210mm;
+  --page-h:        297mm;
+  --margin-side:   20mm;
+  --margin-vert:   18mm;
+}
+
+/* ============================================================
+   PAGE SETUP (impresión real)
+============================================================ */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--c-ink);
+  background: var(--c-white);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ============================================================
+   PÁGINA — contenedor base
+============================================================ */
+.page {
+  width: var(--page-w);
+  padding: var(--margin-vert) var(--margin-side) calc(var(--margin-vert) + 10mm);
+  position: relative;
+  background: var(--c-white);
+  page-break-before: always;
+  page-break-after: avoid;
+  display: flex;
+  flex-direction: column;
+  height: var(--page-h);
+  overflow: hidden;
+}
+
+.page:first-child {
+  page-break-before: avoid;
+}
+
+/* Proteger solo elementos visuales que no se pueden partir */
+.layer-diagram,
+.timeline,
+.callout,
+.cert,
+.def-item {
+  page-break-inside: avoid;
+}
+
+/* ============================================================
+   HEADER Y FOOTER COMUNES
+============================================================ */
+.page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16mm;
+}
+
+.page__header--inner {
+  align-items: baseline;
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid rgba(15,14,12,0.15);
+  margin-bottom: 8mm;
+}
+
+.logo svg {
+  width: 28mm;
+  height: auto;
+  display: block;
+}
+
+.meta-block {
+  text-align: right;
+}
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 1.5px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.meta-value {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  color: var(--c-green);
+  font-weight: 500;
+}
+
+.header__doc {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 1.2px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+}
+
+.header__sec {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  color: var(--c-green);
+  letter-spacing: 0.5px;
+}
+
+.page__footer {
+  position: absolute;
+  bottom: 12mm;
+  left: var(--margin-side);
+  right: var(--margin-side);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 4mm;
+  border-top: 0.5px solid rgba(15,14,12,0.15);
+}
+
+.footer__brand {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 2px;
+  color: var(--c-bronze);
+  text-transform: lowercase;
+}
+
+.footer__page {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 1px;
+  color: var(--c-gray-500);
+}
+
+/* ============================================================
+   PÁGINA 1 · PORTADA
+============================================================ */
+.page--cover .cover__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 140mm;
+}
+
+.cover__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  letter-spacing: 2.5px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 6mm;
+}
+
+.cover__title {
+  font-family: var(--font-serif);
+  font-size: 56pt;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: var(--c-green);
+  margin: 0 0 4mm;
+}
+
+.cover__sub {
+  font-family: var(--font-serif);
+  font-size: 16pt;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--c-gray-500);
+  margin: 0 0 8mm;
+  letter-spacing: -0.2px;
+}
+
+.att {
+  opacity: 0.5;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cover__divider {
+  width: 16mm;
+  height: 0.7mm;
+  background: var(--c-red);
+  margin-bottom: 8mm;
+}
+
+.cover__lead {
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  line-height: 1.55;
+  color: var(--c-ink);
+  margin: 0;
+  max-width: 130mm;
+}
+
+.cover__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 0.5px solid rgba(15,14,12,0.15);
+  padding-top: 8mm;
+  margin-top: auto;
+  margin-bottom: 18mm;
+}
+
+.stat {
+  padding-right: 6mm;
+  border-right: 0.5px solid rgba(15,14,12,0.15);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat__label {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  letter-spacing: 1.8px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  margin-bottom: 4mm;
+}
+
+.stat__value {
+  font-family: var(--font-serif);
+  font-size: 36pt;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  color: var(--c-green);
+}
+
+.stat__value--accent { color: var(--c-red); }
+
+.stat__unit {
+  font-size: 14pt;
+  color: var(--c-gray-500);
+  font-weight: 400;
+  margin-left: 2mm;
+}
+
+.stat__note {
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  color: var(--c-gray-500);
+  margin-top: 3mm;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   SECCIONES INTERNAS
+============================================================ */
+.section {
+  margin-bottom: 7mm;
+}
+
+.section:last-of-type { margin-bottom: 0; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 2px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 2.5mm;
+}
+
+.h2 {
+  font-family: var(--font-serif);
+  font-size: 20pt;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: var(--c-green);
+  margin: 0 0 4mm;
+}
+
+.h3 {
+  font-family: var(--font-serif);
+  font-size: 13pt;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+  color: var(--c-green);
+  margin: 0 0 3mm;
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: 11.5pt;
+  line-height: 1.5;
+  color: var(--c-ink);
+  margin: 0 0 3mm;
+  max-width: 145mm;
+}
+
+.body {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  line-height: 1.6;
+  color: var(--c-ink);
+  margin: 0 0 3mm;
+  max-width: 150mm;
+}
+
+/* ============================================================
+   DIVIDERS
+============================================================ */
+.divider {
+  margin: 5mm 0;
+  height: 0;
+}
+
+.divider--red    { border-top: 0.7px solid var(--c-red); }
+.divider--bronze { border-top: 0.5px solid var(--c-bronze); }
+.divider--gray   { border-top: 0.5px solid rgba(15,14,12,0.15); }
+
+/* ============================================================
+   LAYER DIAGRAM
+============================================================ */
+.layer-diagram {
+  display: grid;
+  grid-template-columns: 1fr 50mm;
+  gap: 8mm;
+  align-items: center;
+  margin: 4mm 0;
+}
+
+.layer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+
+.layer-row {
+  display: grid;
+  grid-template-columns: 1fr 22mm;
+  gap: 4mm;
+  align-items: center;
+}
+
+.layer-block {
+  border-radius: 1.5px;
+  padding-left: 5mm;
+  display: flex;
+  align-items: center;
+}
+
+.layer-block--top      { background: var(--c-green);    height: 6mm;  }
+.layer-block--mid      { background: #5A6B6E;            height: 14mm; }
+.layer-block--primer   { background: #B8A082;            height: 4mm;  }
+.layer-block--substrate{
+  background: var(--c-gray-300);
+  background-image: repeating-linear-gradient(45deg, transparent 0, transparent 1.5mm, rgba(15,14,12,0.06) 1.5mm, rgba(15,14,12,0.06) 1.7mm);
+  height: 6mm;
+  border: 0.5px solid rgba(15,14,12,0.15);
+}
+
+.layer-product {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  font-weight: 500;
+  color: var(--c-beige);
+  letter-spacing: 0.5px;
+}
+
+.layer-product--dark {
+  color: var(--c-green);
+  font-size: 8pt;
+}
+
+.layer-product--substrate {
+  color: var(--c-gray-500);
+  font-size: 8pt;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.layer-thickness {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  color: var(--c-red);
+  font-weight: 500;
+  text-align: right;
+}
+
+.layer-thickness--em {
+  color: var(--c-gray-500);
+  font-style: italic;
+}
+
+.layer-total {
+  display: flex;
+  gap: 5mm;
+  align-items: stretch;
+  height: 100%;
+  min-height: 30mm;
+}
+
+.layer-total__bracket {
+  width: 4mm;
+  border-left: 0.5px solid var(--c-red);
+  border-top: 0.5px solid var(--c-red);
+  border-bottom: 0.5px solid var(--c-red);
+  align-self: center;
+  height: 30mm;
+}
+
+.layer-total__content {
+  align-self: center;
+}
+
+.layer-total__label {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  letter-spacing: 1.8px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  margin-bottom: 2mm;
+}
+
+.layer-total__value {
+  font-family: var(--font-serif);
+  font-size: 30pt;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--c-red);
+  letter-spacing: -1px;
+}
+
+.layer-total__note {
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  color: var(--c-gray-500);
+  margin-top: 2mm;
+}
+
+/* ============================================================
+   SECUENCIA
+============================================================ */
+.sequence {
+  margin-top: 5mm;
+  padding: 4mm 5mm;
+  background: var(--c-paper);
+  border-radius: 2px;
+}
+
+.sequence__label {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  letter-spacing: 1.5px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  margin-bottom: 3mm;
+}
+
+.sequence__flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sequence__item {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  color: var(--c-green);
+  font-weight: 500;
+}
+
+.sequence__arrow {
+  margin: 0 5mm;
+  color: var(--c-red);
+  font-weight: 500;
+  font-size: 11pt;
+}
+
+/* ============================================================
+   LISTS
+============================================================ */
+.list-dash {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 4mm;
+}
+
+.list-dash li {
+  display: flex;
+  gap: 4mm;
+  padding: 1.5mm 0;
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+
+.list-dash li::before {
+  content: "—";
+  color: var(--c-red);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   CALLOUTS
+============================================================ */
+.callout {
+  margin: 6mm 0 0;
+  padding: 4mm 5mm;
+  border-radius: 2px;
+}
+
+.callout--note {
+  background: var(--c-paper);
+  border-left: 0.7mm solid var(--c-green);
+}
+
+.callout--alert {
+  background: #FCEBEB;
+  border-left: 0.7mm solid var(--c-red);
+}
+
+.callout__label {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 2mm;
+}
+
+.callout--note .callout__label  { color: var(--c-green); }
+.callout--alert .callout__label { color: var(--c-red); }
+
+.callout__body {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  line-height: 1.55;
+  color: var(--c-ink);
+  margin: 0;
+}
+
+/* ============================================================
+   ACE TABLE
+============================================================ */
+.ace-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4mm;
+  font-family: var(--font-sans);
+}
+
+.ace-table thead th {
+  background: var(--c-beige);
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--c-green);
+  text-align: left;
+  padding: 3mm 4mm;
+  border-bottom: 0.5px solid rgba(15,14,12,0.2);
+}
+
+.ace-table thead .col-prop { width: 50%; }
+.ace-table thead .col-val  { width: 28%; text-align: right; }
+.ace-table thead .col-norm { width: 22%; color: var(--c-bronze); }
+
+.ace-table tbody td {
+  padding: 2.5mm 4mm;
+  border-bottom: 0.5px solid rgba(15,14,12,0.08);
+  vertical-align: baseline;
+  font-size: 9pt;
+}
+
+.cell-prop {
+  color: var(--c-ink);
+  line-height: 1.4;
+}
+
+.cell-val {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-align: right;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.cell-val--mute { color: var(--c-gray-500); }
+
+.cell-norm {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  color: var(--c-gray-500);
+}
+
+.row-group td {
+  background: transparent !important;
+  padding: 4mm 4mm 1.5mm !important;
+  border: none !important;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  letter-spacing: 1.8px;
+  color: var(--c-red);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.row-group + tr td {
+  border-top: 0.5px solid rgba(195,16,29,0.3);
+}
+
+.ace-table tbody tr:last-child td { border-bottom: none; }
+
+.ref {
+  color: var(--c-red);
+  font-weight: 500;
+  font-size: 7pt;
+  margin-left: 1px;
+}
+
+/* ============================================================
+   FOOTNOTE
+============================================================ */
+.footnote {
+  margin-top: 4mm;
+  padding-top: 3mm;
+  border-top: 0.5px solid rgba(15,14,12,0.15);
+}
+
+.footnote p {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  line-height: 1.55;
+  color: var(--c-gray-500);
+  margin: 0;
+}
+
+/* ============================================================
+   TIMELINE
+============================================================ */
+.timeline {
+  margin: 8mm 0;
+  position: relative;
+  padding: 0 4mm;
+}
+
+.timeline__line {
+  position: absolute;
+  left: 4mm;
+  right: 4mm;
+  top: 50%;
+  height: 0.5px;
+  background: var(--c-green);
+}
+
+.timeline__points {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+}
+
+.tl-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3mm;
+}
+
+.tl-time {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  letter-spacing: 1.5px;
+  color: var(--c-bronze);
+}
+
+.tl-time--accent {
+  color: var(--c-red);
+  font-weight: 500;
+}
+
+.tl-dot {
+  width: 3mm;
+  height: 3mm;
+  border-radius: 50%;
+  background: var(--c-green);
+  position: relative;
+  z-index: 1;
+}
+
+.tl-dot--start {
+  background: var(--c-white);
+  border: 0.5mm solid var(--c-red);
+}
+
+.tl-dot--end {
+  background: var(--c-red);
+  width: 4mm;
+  height: 4mm;
+}
+
+.tl-label {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  font-weight: 500;
+  color: var(--c-green);
+  text-align: center;
+}
+
+.tl-label--accent { color: var(--c-red); }
+
+.tl-sub {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  color: var(--c-gray-500);
+  text-align: center;
+}
+
+/* ============================================================
+   TWO-COLUMN SECTION
+============================================================ */
+.section--two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12mm;
+}
+
+/* ============================================================
+   CERTIFICATIONS
+============================================================ */
+.cert-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.cert {
+  display: flex;
+  align-items: stretch;
+  border: 0.5px solid var(--c-green);
+  border-radius: 1.5px;
+  padding: 2.5mm 3.5mm;
+  gap: 3mm;
+}
+
+.cert__bar {
+  width: 1mm;
+  background: var(--c-red);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.cert__body { display: flex; flex-direction: column; justify-content: center; gap: 1mm; }
+
+.cert__pre {
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  letter-spacing: 1.2px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+}
+
+.cert__code {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  color: var(--c-green);
+  font-weight: 500;
+}
+
+/* ============================================================
+   DEFINITION LIST
+============================================================ */
+.def-list { margin: 0; padding: 0; }
+
+.def-item {
+  padding: 2.5mm 0;
+  border-bottom: 0.5px solid rgba(15,14,12,0.08);
+}
+
+.def-item:last-child { border-bottom: none; }
+
+.def-item dt {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  letter-spacing: 1.5px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  margin-bottom: 1mm;
+}
+
+.def-item dd {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  color: var(--c-ink);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+.section--contact {
+  margin-top: auto;
+  padding-bottom: 8mm;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8mm;
+  margin-bottom: 6mm;
+}
+
+.contact__col {}
+
+.contact__label {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  letter-spacing: 1.8px;
+  color: var(--c-bronze);
+  text-transform: uppercase;
+  margin-bottom: 2mm;
+}
+
+.contact__value {
+  font-family: var(--font-sans);
+  font-size: 10pt;
+  color: var(--c-green);
+  font-weight: 500;
+  margin-bottom: 1mm;
+}
+
+.contact__sub {
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  color: var(--c-gray-500);
+  line-height: 1.4;
+}
+
+.legal {
+  padding-top: 4mm;
+  border-top: 0.5px solid rgba(15,14,12,0.15);
+}
+
+.legal p {
+  font-family: var(--font-sans);
+  font-size: 7.5pt;
+  line-height: 1.55;
+  color: var(--c-gray-500);
+  margin: 0 0 2mm;
+}
+
+.legal__rev {
+  font-family: var(--font-mono) !important;
+  font-size: 7pt !important;
+  color: var(--c-bronze) !important;
+  letter-spacing: 0.5px;
+}

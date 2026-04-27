@@ -1,0 +1,155 @@
+/* ============================================================
+   ACE COATINGS · DESIGN SYSTEM TOKENS
+   ============================================================
+   Tokens canónicos del DS de ACE. Importar en cualquier
+   pieza nueva como base de variables.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+
+  /* ----------------------------------------------------------
+     PALETA · CORE
+     ---------------------------------------------------------- */
+  --ace-red:        #C3101D;   /* firma · máx 10% del área */
+  --ace-green:      #18383D;   /* atmósfera · backgrounds editoriales */
+  --ace-beige:      #EDE1D1;   /* tipografía sobre verde · papel premium */
+  --ace-bronze:     #8B6F47;   /* eyebrows · acentos · normas */
+  --ace-ink:        #0F0E0C;   /* texto principal */
+  --ace-paper:      #F5F4F0;   /* background editorial */
+  --ace-white:      #FFFFFF;   /* superficie técnica · tablas */
+
+  /* ----------------------------------------------------------
+     PALETA · ESCALA NEUTRA
+     ---------------------------------------------------------- */
+  --ace-gray-100:   #F5F4F0;   /* idéntico a paper */
+  --ace-gray-300:   #D9D7D1;   /* divisores · sustratos */
+  --ace-gray-500:   #5F5E58;   /* texto secundario · referencia */
+  --ace-gray-700:   #3F3E3A;
+  --ace-gray-900:   #0F0E0C;   /* idéntico a ink */
+
+  /* ----------------------------------------------------------
+     PALETA · GRÁFICOS Y DIAGRAMAS
+     Uso jerárquico: rojo = protagonista, resto = comparsa
+     ---------------------------------------------------------- */
+  --ace-chart-1:    #C3101D;   /* protagonista — solo 1 elemento */
+  --ace-chart-2:    #18383D;   /* default · series principales */
+  --ace-chart-3:    #5A6B6E;   /* secundario · series comparadas */
+  --ace-chart-4:    #8B6F47;   /* acento · referencias industria */
+  --ace-chart-5:    #D9D7D1;   /* fondo · backdrop de barras */
+
+  /* ----------------------------------------------------------
+     CAPAS DE SISTEMAS · COLORES POR FUNCIÓN
+     ---------------------------------------------------------- */
+  --ace-layer-top:       #18383D;   /* acabado · capa superior */
+  --ace-layer-mid:       #5A6B6E;   /* intermedia · cuerpo del sistema */
+  --ace-layer-primer:    #B8A082;   /* imprimación · anclaje */
+  --ace-layer-substrate: #D9D7D1;   /* sustrato · hormigón base */
+
+  /* ----------------------------------------------------------
+     TIPOGRAFÍA · FAMILIAS
+     ---------------------------------------------------------- */
+  --ace-font-serif:  'Fraunces', Georgia, serif;          /* voz de marca */
+  --ace-font-sans:   'IBM Plex Sans', -apple-system, sans-serif;  /* voz de trabajo */
+  --ace-font-mono:   'IBM Plex Mono', 'SF Mono', monospace;  /* voz de laboratorio */
+
+  /* ----------------------------------------------------------
+     TIPOGRAFÍA · PESOS (solo dos)
+     ---------------------------------------------------------- */
+  --ace-weight-regular: 400;
+  --ace-weight-medium:  500;
+
+  /* ----------------------------------------------------------
+     TIPOGRAFÍA · ESCALA
+     Display y H1-H4 son Fraunces. Body es Plex Sans.
+     Code y eyebrow son Plex Mono.
+     ---------------------------------------------------------- */
+  --ace-text-display: 64px;   /* solo hero — 1 vez por pieza */
+  --ace-text-h1:      40px;
+  --ace-text-h2:      28px;
+  --ace-text-h3:      20px;
+  --ace-text-h4:      15px;
+  --ace-text-lead:    16px;   /* párrafo introductorio · serif */
+  --ace-text-body:    14px;   /* cuerpo de texto · sans */
+  --ace-text-small:   12px;
+  --ace-text-eyebrow: 11px;   /* mono uppercase con tracking */
+  --ace-text-code:    13px;
+
+  /* ----------------------------------------------------------
+     TIPOGRAFÍA · LINE HEIGHT
+     ---------------------------------------------------------- */
+  --ace-leading-tight:   1.15;   /* titulares grandes */
+  --ace-leading-normal:  1.5;    /* lead serif */
+  --ace-leading-body:    1.65;   /* cuerpo de texto */
+
+  /* ----------------------------------------------------------
+     TIPOGRAFÍA · LETTER SPACING
+     ---------------------------------------------------------- */
+  --ace-tracking-tight:   -1.5px;   /* display · h1 · cifras grandes */
+  --ace-tracking-normal:  -0.3px;   /* h2 · h3 */
+  --ace-tracking-mono:    1.5px;    /* eyebrow · code uppercase */
+  --ace-tracking-wide:    2.5px;    /* eyebrow editorial */
+
+  /* ----------------------------------------------------------
+     ESPACIADO · UNIDAD ATÓMICA 4PX
+     ---------------------------------------------------------- */
+  --ace-space-1:    4px;
+  --ace-space-2:    8px;
+  --ace-space-3:   12px;
+  --ace-space-4:   16px;   /* ritmo base */
+  --ace-space-5:   32px;   /* entre subbloques */
+  --ace-space-6:   48px;
+  --ace-space-7:   64px;   /* entre bloques */
+  --ace-space-8:   96px;   /* cambio de sección */
+
+  /* ----------------------------------------------------------
+     LAYOUT · GRILLA
+     ---------------------------------------------------------- */
+  --ace-grid-columns:    12;
+  --ace-grid-gutter:     16px;
+  --ace-grid-max:        1280px;   /* container web */
+  --ace-grid-text-cols:  6;        /* cuerpo de texto · 60-75 caracteres */
+
+  /* ----------------------------------------------------------
+     PRINT · PÁGINA A4
+     ---------------------------------------------------------- */
+  --ace-page-w:         210mm;
+  --ace-page-h:         297mm;
+  --ace-page-margin-x:  20mm;
+  --ace-page-margin-y:  18mm;
+
+  /* ----------------------------------------------------------
+     SOCIAL · LINKEDIN CARROUSEL
+     ---------------------------------------------------------- */
+  --ace-social-square:  1080px;   /* ratio 1:1 oficial */
+  --ace-social-padding: 88px;
+
+  /* ----------------------------------------------------------
+     BORDES Y RADIOS
+     ---------------------------------------------------------- */
+  --ace-border-hair:    0.5px;
+  --ace-border-fine:    1px;
+  --ace-border-medium:  2px;
+  --ace-border-bold:    3px;
+
+  --ace-radius-sm:  2px;   /* pills · tags · etiquetas */
+  --ace-radius-md:  4px;   /* cards técnicas */
+  --ace-radius-lg:  8px;   /* cards editoriales */
+
+  /* ----------------------------------------------------------
+     OPACIDAD · ATENUACIÓN DE MARCA
+     ---------------------------------------------------------- */
+  --ace-opacity-attenuated: 0.5;   /* "ACE" en soluciones editoriales */
+  --ace-opacity-muted:      0.7;
+  --ace-opacity-subtle:     0.85;
+
+  /* ----------------------------------------------------------
+     ICONOGRAFÍA
+     ---------------------------------------------------------- */
+  --ace-icon-stroke:      1.5px;   /* uniforme en toda la familia */
+  --ace-icon-size-sm:     16px;
+  --ace-icon-size-md:     24px;    /* default */
+  --ace-icon-size-lg:     32px;
+  --ace-icon-size-xl:     48px;
+}
